@@ -1,0 +1,48 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+ai-service/venv/
+vision-service/venv/
+.pytest_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+uploads/
+data/
+
+# Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Java
+backend-java/target/
+backend-java/*.log
+backend-java/hs_err_pid*.log
+
+# Local runtime data
+*.log
+*.db
+*.sqlite
+*.sqlite3
+.tmp/
+
+# Generated resume / render artifacts
+resume_render*/
+*.docx
+*.pdf
+
+# IDE / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Alternate local Git metadata used when .git ACL is locked by the host
+_repo_meta/
+.gitrepo/

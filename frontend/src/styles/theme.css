@@ -1,0 +1,134 @@
+/* ===================================================================
+   多模态智能图书馆 - 深色赛博朋克科技风主题
+   =================================================================== */
+
+:root {
+  /* 主色调 */
+  --bg-deep: #0a0e1a;          /* 最深背景 */
+  --bg-panel: #0d1424;         /* 面板背景 */
+  --bg-card: #111a2e;          /* 卡片背景 */
+  --bg-card-hover: #16213c;    /* 卡片悬浮 */
+  --bg-elevated: #0f1830;      /* 抬升层 */
+
+  /* 霓虹高亮 */
+  --neon-cyan: #2de2e6;        /* 主青色 */
+  --neon-blue: #3a86ff;        /* 蓝色 */
+  --neon-purple: #b14aed;      /* 紫色 */
+  --neon-pink: #ff4d6d;        /* 警示粉红 */
+  --neon-green: #2ee6a0;       /* 成功绿 */
+
+  /* 文字 */
+  --text-primary: #e6f1ff;
+  --text-secondary: #8da2c0;
+  --text-muted: #5a6b85;
+
+  /* 边框/分割线 */
+  --border-line: #1c2942;
+  --border-glow: rgba(45, 226, 230, 0.35);
+
+  /* 发光 */
+  --glow-cyan: 0 0 12px rgba(45, 226, 230, 0.5);
+  --glow-blue: 0 0 12px rgba(58, 134, 255, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', 'Microsoft YaHei', Tahoma, sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 科技感网格背景 */
+.tech-bg {
+  background-color: var(--bg-deep);
+  background-image:
+    linear-gradient(rgba(45, 226, 230, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 226, 230, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* 霓虹标题文字 */
+.neon-title {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px rgba(45, 226, 230, 0.6), 0 0 20px rgba(45, 226, 230, 0.3);
+  letter-spacing: 2px;
+}
+
+/* 等宽科技标签（SYSTEM_SCAN 这类） */
+.mono-label {
+  font-family: 'Consolas', 'Courier New', monospace;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-panel); }
+::-webkit-scrollbar-thumb {
+  background: var(--border-line);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--neon-cyan); }
+
+/* ============ Element Plus 深色覆盖 ============ */
+.el-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-line) !important;
+  color: var(--text-primary) !important;
+}
+
+.el-button--primary {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue)) !important;
+  border: none !important;
+  color: #04121f !important;
+  font-weight: 600;
+}
+
+.el-button--primary:hover { box-shadow: var(--glow-cyan); }
+
+.el-input__wrapper {
+  background: var(--bg-elevated) !important;
+  box-shadow: 0 0 0 1px var(--border-line) inset !important;
+}
+
+.el-input__inner { color: var(--text-primary) !important; }
+
+.el-table, .el-table__body-wrapper {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+.el-table th.el-table__cell {
+  background: var(--bg-elevated) !important;
+  color: var(--neon-cyan) !important;
+}
+.el-table td.el-table__cell {
+  background: var(--bg-card) !important;
+  border-bottom: 1px solid var(--border-line) !important;
+}
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: var(--bg-panel) !important;
+}
+
+/* 进入动画 */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.5s ease both; }
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(45, 226, 230, 0.4); }
+  50% { box-shadow: 0 0 18px rgba(45, 226, 230, 0.8); }
+}
