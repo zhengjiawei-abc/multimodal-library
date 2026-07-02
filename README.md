@@ -1,265 +1,154 @@
-# 多模态智能图书馆管理系统
+﻿# 多模态智能图书馆管理系统
 
-> 基于 **Java Spring Boot** + **Python AI微服务** + **Vue.js** 的现代化图书馆管理系统
+这是一个面向图书馆业务场景的全栈 AI 应用项目。系统把传统图书管理、读者借阅服务、管理员运营管理和多模态 AI 能力结合在一起，用于展示 Java 后端、Vue 前端、Python AI 微服务以及模型 API 集成的完整工程能力。
 
-## 🎯 项目简介
+## 项目定位
 
-这是一个功能完整的图书馆管理系统，采用微服务架构，将业务逻辑和AI功能分离：
+本项目不是单纯的图书增删改查系统，而是一个带有智能检索、图像识别归还、读者服务和管理员数据看板的综合管理平台。
 
-- **Java后端**: 处理所有业务逻辑（用户管理、图书管理、借还书等）
-- **Python AI微服务**: 提供AI功能（NLP语义搜索、GPT-4o视觉识别）
-- **Vue前端**: 现代化的用户界面
+读者可以在线浏览馆藏、借阅图书、查看借阅记录、管理预约和阅读计划，也可以通过自然语言提问查找书籍。管理员可以维护图书、用户和借阅流水，查看低库存、逾期、热门图书等运营数据，并导出管理报表。
 
-## ✨ 核心功能
+## 核心功能
 
-### 业务功能
-- ✅ 用户认证（注册、登录、JWT）
-- ✅ 图书管理（增删改查）
-- ✅ 借还书管理
-- ✅ 热门图书排行榜（Redis缓存）
-- ✅ 借阅记录查询
+### 读者端
 
-### AI功能
-- ✅ NLP语义搜索（自然语言查询图书）
-- ✅ GPT-4o视觉识别（拍照归还图书）
-- ✅ Mock模式（无需API Key即可测试）
+- 图书浏览、分类筛选、关键词搜索
+- 图书详情查看、借阅、归还
+- 我的借阅记录和当前借阅状态
+- 图书预约、愿望单和阅读计划
+- 自然语言智能检索，例如“推荐几本人工智能入门书”
+- 拍照识别图书封面并辅助归还
 
-## 🏗️ 系统架构
+### 管理员端
 
+- 管理员仪表盘：图书总量、用户数量、借阅数量、逾期数量、低库存数量
+- 图书管理：新增、编辑、删除、库存调整、低库存筛选、数据导出
+- 用户管理：读者列表、用户新增、状态筛选、重置密码、资料查看、数据导出
+- 借阅管理：借阅流水、逾期筛选、归还状态跟踪、数据导出
+- 报表中心：馆藏、借阅、用户和库存维度的数据概览
+
+### AI 能力
+
+- RAG 智能问答：结合馆藏数据进行检索式问答
+- 语义检索：支持自然语言查书，不局限于精确关键词
+- 图像识别：调用视觉模型识别图书封面中的书名、作者等信息
+- 环境变量模型配置：可从 `.env` 或系统环境变量读取模型 Key、Base URL 和模型名称
+- Mock / Fast Response 模式：没有真实模型 Key 时仍可演示主要流程，有 Key 时可切换真实模型调用
+
+## 技术架构
+
+```text
+Vue 3 前端
+  |
+  | HTTP / REST API
+  v
+Java Spring Boot 后端
+  |-- 用户认证
+  |-- 图书管理
+  |-- 借阅管理
+  |-- 管理员统计
+  |
+  | HTTP
+  v
+Python FastAPI AI 服务
+  |-- RAG 问答
+  |-- 语义检索
+  |-- 图像识别
+  |-- 模型 API 适配
+
+SQLite / Redis
 ```
-┌─────────────────────────────────────────┐
-│         前端 (Vue.js)                    │
-│         http://localhost:5173            │
-└────────────────┬────────────────────────┘
-                 │
-┌────────────────┴────────────────────────┐
-│      Java后端 (Spring Boot)              │
-│      http://localhost:8080               │
-│  • 用户认证  • 图书管理  • 借还书       │
-│  • Redis缓存  • SQLite数据库            │
-└────────────────┬────────────────────────┘
-                 │
-┌────────────────┴────────────────────────┐
-│      AI微服务 (Python FastAPI)          │
-│      http://localhost:8001               │
-│  • NLP搜索  • 视觉识别                  │
-└─────────────────────────────────────────┘
+
+## 技术栈
+
+| 模块 | 技术 |
+| --- | --- |
+| 前端 | Vue 3、Vite、Element Plus、Axios |
+| 后端 | Java、Spring Boot、Spring Security、Spring Data JPA |
+| AI 服务 | Python、FastAPI、OpenAI SDK、RAG 检索 |
+| 数据存储 | SQLite、Redis |
+| 认证 | JWT |
+| 工程化 | Maven、npm、环境变量配置、批处理启动脚本 |
+
+## 项目结构
+
+```text
+multimodal-library/
+├─ frontend/             # Vue 3 前端项目
+├─ backend-java/         # Java Spring Boot 后端服务
+├─ ai-service/           # Python FastAPI AI 微服务
+├─ docs/                 # 项目文档
+├─ scripts/              # 辅助脚本
+├─ library.db            # 本地 SQLite 数据库
+├─ start-all-new.bat     # Windows 一键启动脚本
+├─ start-java.bat        # Java 后端启动脚本
+└─ start-ai-service.bat  # AI 服务启动脚本
 ```
 
-## 🚀 快速开始
+## 快速启动
 
-### 前置要求
+### 环境要求
 
 - Java 17+
 - Maven 3.6+
-- Python 3.11+
 - Node.js 16+
-- Redis（可选，用于缓存）
+- Python 3.11+
 
-### 一键启动（推荐）
+### Windows 一键启动
 
-```bash
-# Windows
+```bat
 start-all-new.bat
 ```
 
-这将自动启动：
-1. AI微服务 (端口 8001)
-2. Java后端 (端口 8080)
-3. Vue前端 (端口 5173)
+启动后访问：
 
-### 访问地址
-
-- **前端界面**: http://localhost:5173
-- **Java后端API**: http://localhost:8080
-- **AI微服务**: http://localhost:8001 (仅后端调用)
+- 前端页面：http://localhost:5173
+- Java 后端：http://localhost:8080
+- AI 服务：http://localhost:8001
 
 ### 默认账号
 
-```
-管理员:
-用户名: admin
-密码: admin123
+```text
+管理员账号：admin
+管理员密码：admin123
 
-读者:
-用户名: reader
-密码: reader123
+读者账号：reader
+读者密码：reader123
 ```
 
-## 📁 项目结构
+## AI 环境变量配置
 
-```
-multimodal-library/
-├── backend-java/          # Java Spring Boot后端
-│   ├── src/main/java/
-│   │   └── com/library/
-│   │       ├── controller/    # REST API控制器
-│   │       ├── service/       # 业务逻辑
-│   │       ├── repository/    # 数据访问
-│   │       ├── model/         # 实体类
-│   │       └── dto/           # 数据传输对象
-│   └── pom.xml
-│
-├── ai-service/            # Python AI微服务
-│   ├── main.py           # FastAPI应用
-│   ├── requirements.txt  # Python依赖
-│   └── .env.example      # 配置示例
-│
-├── frontend/             # Vue.js前端
-│   ├── src/
-│   │   ├── views/       # 页面组件
-│   │   ├── components/  # 通用组件
-│   │   └── api/         # API调用
-│   └── package.json
-│
-├── library.db            # SQLite数据库
-├── start-all-new.bat     # 完整启动脚本
-├── start-java.bat        # Java后端启动
-└── start-ai-service.bat  # AI服务启动
-```
+AI 服务会优先从环境变量或 `.env` 文件中读取模型配置。常用配置如下：
 
-## 🔧 详细配置
-
-### 1. Java后端配置
-
-配置文件: `backend-java/src/main/resources/application.properties`
-
-```properties
-server.port=8080
-spring.datasource.url=jdbc:sqlite:../library.db
-spring.data.redis.host=127.0.0.1
-spring.data.redis.port=6379
-ai.service.url=http://localhost:8001
-jwt.secret=your-secret-key
-```
-
-### 2. AI微服务配置
-
-创建 `ai-service/.env`:
-
-```bash
-cd ai-service
-cp .env.example .env
-```
-
-编辑 `.env`:
-
-```
-OPENAI_API_KEY=your-api-key-here  # 你的OpenAI API Key
+```env
+OPENAI_API_KEY=your-api-key
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_CHAT_MODEL=gpt-4o-mini
 OPENAI_VISION_MODEL=gpt-4o
-AI_MOCK_MODE=true  # true=Mock模式，false=真实API
+AI_MOCK_MODE=false
+RAG_FAST_RESPONSE=true
 ```
 
-### 3. 前端配置
+同时兼容以下 Key 名称：
 
-确保API地址指向Java后端（通常无需修改）:
-
-```javascript
-// frontend/src/config.js
-const API_BASE_URL = 'http://localhost:8080'
+```text
+OPENAI_API_KEY
+CODEX_API_KEY
+MODEL_API_KEY
+LLM_API_KEY
+AI_API_KEY
+ANTHROPIC_API_KEY
+API_KEY
 ```
 
-## 📖 使用说明
+## 简历亮点
 
-### 图书管理
+- 设计并实现 Java + Python + Vue 的多服务全栈架构
+- 将传统图书馆业务与 RAG、语义检索、视觉识别等 AI 能力结合
+- 完成读者端、管理员端、AI 服务和数据持久化的完整闭环
+- 支持环境变量模型配置，便于本地演示、部署和模型切换
+- 增加预约、阅读计划、报表、导出、低库存和逾期管理等业务功能，提升项目完整度
 
-1. 登录系统（管理员账号）
-2. 进入"图书管理"页面
-3. 可以添加、编辑、删除图书
+## 适用场景
 
-### 借还书
-
-1. 登录系统（读者账号）
-2. 浏览图书列表
-3. 点击"借阅"按钮借书
-4. 在"我的借阅"中查看借阅记录
-5. 点击"归还"按钮还书
-
-### NLP搜索
-
-1. 在搜索框输入自然语言查询
-2. 例如："江南文化相关的小说"
-3. 系统会智能匹配相关图书
-
-### 视觉识别归还
-
-1. 进入"拍照归还"页面
-2. 上传或拍摄图书封面照片
-3. 系统自动识别书籍信息并归还
-
-## 🛠️ 技术栈
-
-### Java后端
-- Spring Boot 3.2.0
-- Spring Data JPA
-- Spring Security
-- Spring Data Redis
-- SQLite
-- JWT (jjwt 0.12.3)
-- Lombok
-
-### AI微服务
-- FastAPI
-- OpenAI API (GPT-4o Vision)
-- Pydantic
-- Uvicorn
-
-### 前端
-- Vue.js 3
-- Vite
-- Element Plus / Vuetify
-- Axios
-
-## 📚 文档
-
-- [Java后端文档](backend-java/README.md)
-- [AI微服务文档](ai-service/README.md)
-- [重构完成报告](REFACTORING_COMPLETE.md)
-- [API完整文档](JAVA_BACKEND_FINAL_REPORT.md)
-
-## 🔒 安全说明
-
-1. **JWT密钥**: 生产环境请修改 `jwt.secret`
-2. **API Key**: 不要将OpenAI API Key提交到Git
-3. **CORS**: 生产环境请配置具体的允许域名
-
-## 🐳 Docker部署
-
-### Java后端
-
-```dockerfile
-FROM openjdk:17-slim
-COPY backend-java/target/*.jar app.jar
-EXPOSE 8080
-ENTRYPOINT ["java","-jar","/app.jar"]
-```
-
-### AI微服务
-
-```dockerfile
-FROM python:3.11-slim
-WORKDIR /app
-COPY ai-service/requirements.txt .
-RUN pip install -r requirements.txt
-COPY ai-service/ .
-EXPOSE 8001
-CMD ["python", "main.py"]
-```
-
-## 🤝 贡献
-
-欢迎提交Issue和Pull Request！
-
-## 📄 许可证
-
-MIT License
-
-## 👏 致谢
-
-感谢所有开源项目的贡献者！
-
----
-
-**最后更新**: 2026年6月27日  
-**版本**: 2.0.0  
-**架构**: Java + Python AI微服务 + Vue.js
+这个项目适合作为 AI 应用开发、Java 后端开发、全栈开发或毕业设计作品展示。它能体现从前端交互、后端业务、数据库设计到 AI 服务集成的完整开发能力。
